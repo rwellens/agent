@@ -1,0 +1,8 @@
+{
+  "name": "useless-power-max",
+  "version": "4.0.0",
+  "description": "La puissance de calcul maximale au service de l'utilité minimale. Agent /chomage, standup creux et ETA éternel.",
+  "author": { "name": "Renaud Wellens" },
+  "homepage": "https://github.com/rwellens/claude-useless-power-max",
+  "license": "LNP-1.0"
+}

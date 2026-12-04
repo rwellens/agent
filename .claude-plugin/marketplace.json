@@ -1,0 +1,14 @@
+{
+  "name": "useless-power-max",
+  "description": "Le catalogue le plus inutile de l'écosystème Claude Code.",
+  "owner": {
+    "name": "Renaud Wellens"
+  },
+  "plugins": [
+    {
+      "name": "useless-power-max",
+      "source": "./",
+      "description": "Agent /chomage : non-production assistée par IA."
+    }
+  ]
+}
