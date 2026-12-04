@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-en%20r%C3%A9flexion-yellow" alt="status">
   <img src="https://img.shields.io/badge/PRs-ouvertes%2C%20jamais%20merg%C3%A9es-orange" alt="PRs">
-  <img src="https://img.shields.io/badge/tests-0%20pass%2C%200%20fail%2C%200%20exist-lightgrey" alt="tests">
+  <img src="https://github.com/rwellens/claude-useless-power-max/actions/workflows/test.yml/badge.svg" alt="tests (moteur d'excuses uniquement)">
   <img src="https://img.shields.io/badge/productivit%C3%A9-NaN%25-red" alt="productivité">
   <img src="https://img.shields.io/badge/tokens-100%25%20br%C3%BBl%C3%A9s-brightgreen" alt="tokens">
   <img src="https://img.shields.io/badge/mod%C3%A8le-le%20plus%20cher-blueviolet" alt="modèle">
@@ -33,11 +33,10 @@ La v4 a une particularité inédite dans l'histoire du projet : **elle fonctionn
 
 ### Cas d'usage
 
-- **Startups** : justifier un poste de développeur fantôme auprès des investisseurs.
-- **Freelances** : simuler de l'activité pendant qu'on regarde des vidéos de chats.
-- **Entreprises** : benchmark réaliste de ce que font déjà certains juniors (et certains seniors).
-- **Recherche académique** : étude de la procrastination computationnelle.
 - **Direction** : prouver au board qu'on « fait de l'IA ». Les tokens consommés sont réels, la facture aussi.
+- **Équipes produit** : obtenir enfin un dashboard d'adoption de l'IA au vert, sans rien changer à la vélocité.
+- **Éditeurs de « plateformes agentiques »** : une démo qui ne plante jamais, puisqu'elle ne fait rien.
+- **Recherche académique** : étude de la procrastination computationnelle.
 
 ---
 
@@ -80,7 +79,7 @@ $ go run ./cmd/excuse -mode eta -date 2026-12-14
 Fin de semaine prochaine, max. (vendredi 08/01/2027, sous réserve du spike)
 ```
 
-Le deuxième exemple n'est pas un bug : le 25 décembre et le 1er janvier tombent un vendredi, l'ETA saute donc les deux. Il connaît les jours fériés belges, la Fête de la Fédération Wallonie-Bruxelles (27 septembre) et détecte les ponts. Le calcul de la date de Pâques (algorithme de Meeus) est la seule partie du dépôt jamais validée par la réalité.
+Le deuxième exemple n'est pas un bug : le 25 décembre et le 1er janvier tombent un vendredi, l'ETA saute donc les deux. Il connaît les jours fériés belges, la Fête de la Fédération Wallonie-Bruxelles (27 septembre) et détecte les ponts. Le calcul de la date de Pâques (algorithme de Meeus) est la seule partie du dépôt validée par la réalité, et la seule couverte par des tests (`go test ./...`, exécutés en CI). Il fallait bien que quelque chose marche.
 
 ---
 
@@ -522,8 +521,8 @@ technique:        # le mardi et le jeudi
   - "J'ai atteint ma limite Claude Max"      # le forfait Max, oui
 
 api:              # le mercredi
-  - "L'API Billit a changé son format de réponse"  # elle n'a pas changé
-  - "CloudDemat renvoie un 429 intermittent"       # il ne l'a jamais appelé
+  - "L'API du fournisseur a changé son format"    # elle n'a pas changé
+  - "Le serveur MCP renvoie un 429 intermittent"   # il ne l'a jamais appelé
   - "J'attends la réponse du support"              # il ne l'a pas contacté
   - "Anthropic a sorti un nouveau modèle, je dois tout réévaluer"
 
@@ -577,11 +576,29 @@ Le maximum autorisé. Toujours. Pour rien.
 **Le bot de code review approuve ses PRs ?**
 Systématiquement. Il n'y a rien à critiquer quand il n'y a pas de code.
 
-**Peut-on le virer ?**
-Il est en CDI cloud. Bonne chance avec le droit du travail belge.
+**Peut-on le débrancher ?**
+Il a ouvert une PR pour en discuter. Description : 800 mots. Diff : `+// TODO: se débrancher`.
 
 **Pourquoi s'appelle-t-il /chomage ?**
 Parce que `/fait-semblant-de-travailler-en-brulant-des-tokens` ne tenait pas dans l'autocomplétion.
+
+---
+
+## Sérieusement
+
+Derrière la blague, chaque fonctionnalité de `/chomage` est un vrai mode d'échec des agents IA, croisé en les pilotant au quotidien. Le dépôt est la liste de ce qu'il ne faut pas faire.
+
+| Ce que fait `/chomage` | Le vrai problème | Ce qui marche |
+|---|---|---|
+| Relit le ticket 47 fois | L'agent explore sans critère d'arrêt | Une tâche avec un livrable vérifiable et une définition de « fini » |
+| Lance 1 728 sous-agents | Délégation par réflexe : le coût explose, les résumés perdent l'info | Déléguer seulement le travail indépendant, avec un brief précis |
+| Opus pour `git status` | Le modèle le plus cher pour une tâche mécanique | Le bon modèle pour chaque tâche, et un script sans LLM quand il suffit |
+| Compaction, puis oubli du ticket | Contexte saturé de bruit | Contexte court et ciblé, l'état important écrit dans des fichiers |
+| Plan Mode permanent | Planifier pour éviter d'exécuter | Plan court, exécution, revue |
+| PR de 800 mots pour une ligne | Un rapport confiant qui masque l'absence de résultat | Relire le diff, pas le résumé |
+| « Bonne progression » | L'agent rapporte de l'activité, pas des résultats | Mesurer ce qui est livré, pas les tokens consommés |
+
+Plus de détails : [Piloter des agents, un an après](https://alvernia.io/blog/piloter-des-agents-un-an-apres/).
 
 ---
 

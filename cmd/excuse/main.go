@@ -28,8 +28,8 @@ var excuses = map[string][]string{
 		"J'ai atteint ma limite Claude Max. Le forfait Max. Oui, celui-là.",
 	},
 	"api": {
-		"L'API Billit a changé son format de réponse (elle n'a pas changé).",
-		"CloudDemat renvoie un 429 intermittent (je ne l'ai jamais appelé).",
+		"L'API du fournisseur a changé son format de réponse (elle n'a pas changé).",
+		"Le serveur MCP renvoie un 429 intermittent (je ne l'ai jamais appelé).",
 		"J'attends la réponse du support (je ne l'ai pas contacté).",
 		"Anthropic a sorti un nouveau modèle, je dois tout réévaluer.",
 	},
